@@ -4,69 +4,69 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <style>
+        .box {
+            width: 100px;
+            height: 100px;
+            background-color: lightblue;
+            margin: 10px;
+            display: inline-block;
+        }
+    </style>
 </head>
 <body>
-    <!-- 1. Определение текущего размера окна браузера:
-            ○ Напишите функцию, которая будет выводить текущую
-            ширину и высоту окна браузера при его изменении.
-            -->
-    <section class="task">
-        <h1>Определение текущего размера окна браузера</h1>
-        <p>Ширина окна: <span class="window-size" id="width"></span> px</p>
-        <p>Высота окна: <span class="window-size" id="height"></span> px</p>
-    </section>
-<!-- 2. Подтверждение закрытия страницы:
-            ○ Создайте всплывающее окно или диалоговое окно,
-            которое появляется при попытке закрыть вкладку
-            браузера и спрашивает пользователя, уверен ли он в
-            своем решении закрыть страницу -->
-    <section class="task">
-        <h1>Подтверждение закрытия страницы</h1>
-        <p>Это страница с подтверждением закрытия</p>
-    </section>
-<!-- 3. Управление историей переходов:
-            ○ Используйте объект history для управления историей
-            переходов на веб-странице. Создайте кнопки "Назад" и
-            "Вперед" для перемещения по истории. -->
-    <section class="task">
-        <h1>Управление историей перехода</h1>
-        <a href="index.html">Первая страница</a>
-        <a href="index2.html">Вторая страница</a>
-        <button class="history-button" id="goBack">Назад</button>
-        <button class="history-button" id="goForward">Вперед</button>
-    </section>
+    <!-- Задание 2 (тайминг 30 минут)
+Вы должны создать веб-страницу, которая позволяет пользователю динамически
+управлять элементами на странице. Ниже приведены основные требования и
+функциональность:
+    1. На странице должны быть кнопки "Добавить элемент", "Удалить элемент" и
+       "Клонировать элемент".
+    2. При нажатии на кнопку "Добавить элемент" на страницу добавляется новый
+       квадратный элемент (<div>) с размерами 100x100 пикселей. Этот элемент
+       должен иметь класс .box и содержать текст, указывающий порядковый номер
+       элемента (1, 2, 3 и так далее).
+    3. При нажатии на кнопку "Удалить элемент" удаляется последний добавленный
+       элемент, если таковой имеется.
+    4. При нажатии на кнопку "Клонировать элемент" создается копия последнего
+       добавленного элемента и добавляется на страницу.
+    5. Все элементы имеют класс .box и стилизованы с помощью CSS (см. пример).
+    6. Элементы могут быть добавлены, удалены и клонированы в любом порядке и в
+       любом количестве.
+ -->
 
+    <button id="addButton">Добавить элемент</button>
+    <button id="removeButton">Удалить элемент</button>
+    <button id="cloneButton">Клонировать элемент</button>
+    <div id="container">
+        <div class="box">1</div>
+        <div class="box">2</div>
+        <div class="box">3</div>
+    </div>
 
-    
     <script>
-    // Определение размеров окна
-        const updateWindowSize = () => {
-            const widthEl = window.innerWidth;
-            const heightEl = window.innerHeight;
+        // Добавить элемент
+        addButton.addEventListener('click', ev => {
+            const newBox = document.createElement('div');
+            newBox.classList.add('box');
+            newBox.textContent = container.children.length + 1;
+            container.append(newBox);
+        })
+        // Удаление элемента
+        removeButton.addEventListener('click', ev => {
+            if (container.children.length > 0) {
+                const lastBox = container.lastChild;
+                container.removeChild(lastBox);
+            }
+        })
 
-            width.textContent = widthEl;
-            height.textContent = heightEl;
-        }
-        window.addEventListener('load', updateWindowSize); // призагрузке
-        window.addEventListener('resize', updateWindowSize); // приобновлении
-///////////////////////////////////////////////////////////////////////////////
-        
-    // Подтверждение закрытия страницы
-        window.addEventListener('beforeunload', function (e) {
-            e.preventDefault(); // останавливаем стандартное поведение
-            e.returnValue = 'Text';
-        // => В googleCrome не работает, в Яндексе работает
-        });
-////////////////////////////////////////////////////////////////////////
-
-    // Управлене историей перехода
-        goBack.addEventListener('click', function (e) {
-            window.history.back();
-        });
-        goForward.addEventListener('click', function (e) {
-            window.history.forward();
-        });
-
+        // Клонирование элемента
+        cloneButton.addEventListener('click', ev => {
+            if (container.children.length > 0) {
+                const lastBox = container.lastChild;
+                const clone = lastBox.cloneNode(true);
+                container.append(clone);
+            }
+        })
     </script>
 </body>
 </html>
